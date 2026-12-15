@@ -1,0 +1,137 @@
+/* ============================================================
+   iOS 26 Liquid Glass Design System — Botanical Pearl & Emerald
+   ============================================================
+   Inspired by microscopy glass slides and iOS 26 spatial surfaces.
+   Color palette: Porcelain white (#F6F9F8), pale sage mist (#E6F2EE),
+   deep slate (#0F191C), emerald accents.
+   ============================================================ */
+
+/* -- Root design tokens -- */
+:root {
+  --background: #F6F9F8;
+  --background-subtle: #E6F2EE;
+  --foreground: #0F191C;
+  --muted: #6B7A8C;
+  --accent-emerald: #10B981;
+  --accent-emerald-soft: #34D399;
+  --card: rgba(255, 255, 255, 0.62);
+  --card-dark: rgba(14, 28, 24, 0.72);
+  --border: rgba(255, 255, 255, 0.75);
+  --border-dark: rgba(255, 255, 255, 0.22);
+  --shadow: rgba(15, 35, 28, 0.08);
+  --shadow-dark: rgba(0, 0, 0, 0.25);
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0F191C;
+    --background-subtle: #1A2A2E;
+    --foreground: #F6F9F8;
+    --muted: #9CA3AF;
+    --accent-emerald: #34D399;
+    --card: rgba(14, 28, 24, 0.72);
+    --card-dark: rgba(14, 28, 24, 0.72);
+    --border: rgba(255, 255, 255, 0.22);
+    --border-dark: rgba(255, 255, 255, 0.22);
+    --shadow: rgba(15, 35, 28, 0.08);
+    --shadow-dark: rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* -- Liquid Glass base class -- */
+.liquid-glass {
+  background: var(--card);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 50px var(--shadow), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.liquid-glass-dark {
+  background: var(--card-dark);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  border: 1px solid var(--border-dark);
+  box-shadow: 0 24px 60px var(--shadow-dark), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+/* -- Navigation pills -- */
+.nav-pill-active {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: var(--accent-emerald);
+}
+
+.nav-pill-inactive {
+  color: var(--muted);
+  background: transparent;
+  border: none;
+}
+
+/* ============================================================
+   Morph entrance animations (Framer Motion spring physics)
+   ============================================================
+   type: "spring", stiffness: 380, damping: 28, mass: 0.9
+   ============================================================ */
+
+/* BubblePop — Gemini-style organic scale + blur-to-sharp entrance */
+@keyframes bubblePop {
+  0% {
+    transform: scale(0.8) translateY(10px);
+    opacity: 0;
+    backdrop-filter: blur(10px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    backdrop-filter: blur(28px);
+  }
+}
+
+.bubble-pop-enter {
+  animation: bubblePop 0.52s var(--ubic-bezier, var(--ubic-bezier, 0.4, 0, 0.2, 1));
+}
+
+/* LiquidPillNav — sliding active indicator pill */
+@keyframes pillSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.pill-slide-in {
+  animation: pillSlide 0.3s var(--ubic-bezier, 0.4, 0, 0.2, 1);
+}
+
+/* GlassModal — fade + scale entrance */
+@keyframes modalFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-fade-in {
+  animation: modalFadeIn 0.35s var(--ubic-bezier, 0.4, 0, 0.2, 1);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .bubble-pop-enter,
+  .pill-slide-in,
+  .modal-fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
